@@ -15,3 +15,6 @@ backup/
 
 # Scribe (docs agent) inbox: private change digests, never committed
 .scribe/
+
+# tool output and local notes (27 Nov 2026)
+*.txt
