@@ -18,3 +18,5 @@ backup/
 
 # tool output and local notes (27 Nov 2026)
 *.txt
+__pycache__/
+*.log
