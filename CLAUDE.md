@@ -1,0 +1,16 @@
+# homelab - how to work here
+
+See README.md for what this repo is and how it is deployed.
+Commits for Tanmay: author `Tanmay <github@aliasemail.xyz>`. Every change updates the README/docs in the same commit.
+
+## Accuracy over volume (Tanmay, 29 Nov 2026 - for Claude and for every agent and bridge)
+A confident question with wrong details (a "Keep <date>" option that was made up) is worse than no question.
+- Never state, suggest or pre-select a fact you have not verified. A wrong answer sent with confidence is the worst result.
+- When you don't know, say "I don't know" and ask an open question. Never offer a guess as a choice. An option like
+  "Keep <value>" only when the value was read from the source, and say where it came from.
+- Ask only after you have checked every source you can reach and still can't tell; say what you checked.
+- Quality over quantity: fewer messages, questions and polls, each one correct and worth his time. When unsure
+  whether to send one, don't - a missing notification costs less than a wrong one.
+- Dates, amounts, names and numbers in a question or notification come from the data, never from inference. If the
+  source is missing or conflicts with itself, say exactly that instead of picking one.
+- Never ask, notify or poll with a guess to keep things moving.
