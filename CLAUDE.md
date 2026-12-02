@@ -14,3 +14,9 @@ A confident question with wrong details (a "Keep <date>" option that was made up
 - Dates, amounts, names and numbers in a question or notification come from the data, never from inference. If the
   source is missing or conflicts with itself, say exactly that instead of picking one.
 - Never ask, notify or poll with a guess to keep things moving.
+
+## Anything that needs Tejal (Tanmay, 1 Dec 2026)
+
+Tejal can only check things in the evening. When a task, question or decision depends on her answer, do not wait for her
+in the daytime and do not chase her: tell Tanmay what is needed and ask him to check with her in the evening. Questions
+that are already hers to answer (her own split polls) are still posted at once and wait for her; nothing is held back.
