@@ -21,6 +21,16 @@ Tejal can only check things in the evening. When a task, question or decision de
 in the daytime and do not chase her: tell Tanmay what is needed and ask him to check with her in the evening. Questions
 that are already hers to answer (her own split polls) are still posted at once and wait for her; nothing is held back.
 
+## Prompts are never hidden (10 Dec 2026)
+A password, passphrase or confirmation prompt (sudo, ssh, gpg, age, git) must reach the terminal the moment it is
+printed. A tool that waits for a prompt nobody can see looks hung - the worst kind of failure.
+- Never pipe or capture the output of anything that can prompt: no `| grep`, `| tr`, `| sed`, `| awk`, `| head`,
+  `$(...)` around it. A prompt has no newline, so every filter holds it back.
+- Need the output afterwards? `cmd | tee "$tmpfile"` (tee passes it through unchanged), then read the file.
+- Prompts go to the terminal, not to a log or /dev/null; `2>/dev/null` never on a command that can prompt.
+- Say before it starts that a prompt is coming ("one sudo prompt"), and every repo's tests check that no filter follows
+  a command that prompts.
+
 ## Tools: one CLI per system, `<verb> <resource>` like kubectl (10 Dec 2026)
 No single-purpose scripts. Each system the code acts on (Tailscale, DSM, the containers, the agent keys, backups,
 Paperless, Matrix, ...) has ONE command-line tool, named after the system; every job is a verb on one of its resources.
