@@ -21,17 +21,22 @@ Tejal can only check things in the evening. When a task, question or decision de
 in the daytime and do not chase her: tell Tanmay what is needed and ask him to check with her in the evening. Questions
 that are already hers to answer (her own split polls) are still posted at once and wait for her; nothing is held back.
 
-## Tools: one CLI per repo, `<verb> <resource>` like kubectl (10 Dec 2026)
-No single-purpose scripts. Each repo has ONE command-line tool; every job is a verb on a resource.
-- Shape: `<cli> <verb> <resource> [name] [flags]` - e.g. `nas get tailscale-users`,
-  `nas add tailscale-user <login> --like <login>`, `nas diff cpu-priority`, `nas apply cpu-priority --yes`.
-- Verbs (the same in every repo): `get` (list, read-only) · `describe` (one item in detail, read-only) ·
+## Tools: one CLI per system, `<verb> <resource>` like kubectl (10 Dec 2026)
+No single-purpose scripts. Each system the code acts on (Tailscale, DSM, the containers, the agent keys, backups,
+Paperless, Matrix, ...) has ONE command-line tool, named after the system; every job is a verb on one of its resources.
+- Shape: `<system> <verb> <resource> [name] [flags]` - e.g. `tailscale get users`,
+  `tailscale add user <login> --like <login>`, `tailscale diff exit-node`, `dsm snapshot reverse-proxy`,
+  `containers apply cpu-priority --yes`.
+- Verbs (the same in every tool and repo): `get` (list, read-only) · `describe` (one item in detail, read-only) ·
   `diff` (what `apply` would change, read-only) · `apply` (make it match the repo's data) · `add` · `delete` ·
-  `snapshot` (read the live state into the repo's data). A repo uses only the verbs it needs; no new verbs without asking.
+  `snapshot` (read the live state into the repo's data). A tool uses only the verbs it needs; no new verbs without asking.
 - Changing verbs (`apply`, `add`, `delete`) are a dry run unless `--yes`; read-only verbs never change anything.
-- Resources are nouns (`tailscale-user`, plural accepted for `get`); names and options are arguments, never in code.
-- One small module per resource (e.g. `cmd/<resource>.sh`) with one function per verb; the CLI only dispatches.
-  `<cli> help` lists every verb x resource it supports, generated from the modules (no hand-written list to forget).
-- New work adds a resource or a verb to the CLI, never a new script. A single-purpose script you touch moves into the CLI
-  in the same change (old name may stay as a one-line shim only when other repos call it).
+- Resources are nouns of that system (`user`, `exit-node`; plural accepted for `get`); names and options are
+  arguments, never in code.
+- One small module per resource with one function per verb; the tool only dispatches. `<system>` alone lists its
+  resources and verbs, read from the modules (no hand-written list to forget).
+- A system's tool lives in the repo that owns that system; other repos call it, never copy it.
+- New work adds a resource or a verb to the system's tool (a new system gets a new tool), never a new script. A
+  single-purpose script you touch moves into its system's tool in the same change (the old name may stay as a one-line
+  shim only when other repos call it).
 
